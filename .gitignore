@@ -9,3 +9,5 @@
 *.user
 .env
 *.trx
+
+EduSphereEF.Web/coverage/
