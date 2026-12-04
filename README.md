@@ -1,0 +1,18 @@
+# EduSphere EF — Fullstack 2
+Separate course catalog with teacher CRUD and student read-only access. .NET 8, EF Core SQL Server, React/Axios, JWT, xUnit/Moq, Jest/RTL and Selenium Edge.
+## Windows setup (PowerShell at solution root)
+1. Open solution in VS 2022. Set API as startup. Ensure .NET 8 SDK, Node and SQL Server are available.
+2. Change server in API appsettings.json to your SSMS server if not LocalDB; keep database EduSphereEFDb. Use Windows authentication.
+3. Set local JWT secret: `$key=[Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(48))` (PowerShell 7); Windows PowerShell alternative: `$bytes=New-Object byte[] 48; $rng=[Security.Cryptography.RandomNumberGenerator]::Create(); $rng.GetBytes($bytes); $key=[Convert]::ToBase64String($bytes)` then `dotnet user-secrets set "Jwt:Key" $key --project EduSphereEF.Api`.
+4. In VS Package Manager Console select API as default project and run `Add-Migration InitialCreate` then `Update-Database`. If EF tooling builds frontend, install npm dependencies first. Commit generated Migrations. Do not run against old database.
+5. `cd EduSphereEF.Web; npm.cmd install; npm.cmd test; cd ..`.
+6. Stop IIS before builds. `dotnet build EduSphereEF.sln` then `dotnet test EduSphereEF.Tests --no-build`.
+7. Ctrl+F5 with IIS Express. Verify https://localhost:44381/ and /swagger. Register test teacher and student; create course, verify read-only student.
+8. With IIS running: `dotnet test EduSphereEF.Selenium --no-build`. Edge and matching driver required; Selenium Manager may download driver. If blocked, ask IT for approved matching driver on PATH. Set EDUSPHERE_URL if port differs. Tests create disposable accounts in development DB, CRUD test removes its course.
+9. Git: init new repository, add reviewed source, commit, connect new GitHub repository and push. Never commit secrets. Run tests again after changes.
+## Design and concepts
+Account 1:N Course via TeacherId foreign key; unique email and course code, credit check constraint. Normalized entities avoid repeated teacher data. EF DbContext tracks changes; repository abstracts persistence; services validate; controllers expose REST. Migrations version schema. Data annotations and Fluent API configure constraints. For seed data use a migration with approved non-secret reference data if needed; no default accounts are seeded. PasswordHasher uses salted password hashing. JWT is stored in sessionStorage and Axios sends Bearer header; server enforces roles independently of UI. Demo permits self-registration as teacher as specified; production would require approval. Logout removes local token; token expires after one hour. SQL joins can retrieve course and teacher via TeacherId; subqueries can select teachers with courses. MVC separates model, controller and React view. OOP interfaces, encapsulation and dependency injection enable mocks. AAA tests isolate service; regression reruns after changes; Selenium validates browser-to-database behavior.
+## API
+POST /api/auth/register: name,dateOfBirth,designation,email,password; 201/400/409. POST /api/auth/login: email,password; 200 token/name/role or 400/401. GET /api/courses and /api/courses/{id}: both roles; POST /api/courses, PUT /api/courses/{id}, DELETE /api/courses/{id}: teacher only; body code,title,description,credits. 401 missing token,403 wrong role,404 missing course,409 constraint conflict.
+## Test report
+8 backend cases, 5 frontend cases, 4 Selenium cases supplied. Results pending local execution; do not report as passed before running. Manual test evidence and screenshots should be captured locally. No enrollment feature because this assignment specifies student read-only access.

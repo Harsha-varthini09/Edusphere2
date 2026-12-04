@@ -1,0 +1,11 @@
+.vs/
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/TestResults/
+**/wwwroot/assets/
+**/wwwroot/index.html
+*.user
+.env
+*.trx

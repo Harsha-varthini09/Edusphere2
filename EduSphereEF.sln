@@ -1,0 +1,28 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EduSphereEF.Api", "EduSphereEF.Api\EduSphereEF.Api.csproj", "{9F56BD80-57ED-44B1-A4AD-1993E98F929E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EduSphereEF.Tests", "EduSphereEF.Tests\EduSphereEF.Tests.csproj", "{FCB7D446-326A-424E-A9AE-0F0D36B60E48}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EduSphereEF.Selenium", "EduSphereEF.Selenium\EduSphereEF.Selenium.csproj", "{3DA4F72C-91F4-4544-84CC-089319D16A2C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9F56BD80-57ED-44B1-A4AD-1993E98F929E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9F56BD80-57ED-44B1-A4AD-1993E98F929E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9F56BD80-57ED-44B1-A4AD-1993E98F929E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9F56BD80-57ED-44B1-A4AD-1993E98F929E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FCB7D446-326A-424E-A9AE-0F0D36B60E48}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FCB7D446-326A-424E-A9AE-0F0D36B60E48}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FCB7D446-326A-424E-A9AE-0F0D36B60E48}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FCB7D446-326A-424E-A9AE-0F0D36B60E48}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3DA4F72C-91F4-4544-84CC-089319D16A2C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3DA4F72C-91F4-4544-84CC-089319D16A2C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3DA4F72C-91F4-4544-84CC-089319D16A2C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3DA4F72C-91F4-4544-84CC-089319D16A2C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
