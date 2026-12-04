@@ -1,13 +1,19 @@
-.vs/
-**/bin/
-**/obj/
-**/node_modules/
-**/dist/
-**/TestResults/
-**/wwwroot/assets/
-**/wwwroot/index.html
-*.user
-.env
-*.trx
+# Deployment output
+Publish/
+publish/
 
-EduSphereEF.Web/coverage/
+# Build output
+bin/
+obj/
+node_modules/
+dist/
+.vs/
+
+# Testing output
+coverage/
+TestResults/
+
+# Confidential configuration
+secrets.json
+.env
+.env.local
